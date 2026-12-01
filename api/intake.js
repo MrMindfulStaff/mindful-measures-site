@@ -15,6 +15,7 @@ const NEEDS = [
   "Production video",
   "AI assistant or automation",
   "REIGN demo",
+  "Executive Intelligence Systems demo",
   "ROSE, BES, Victoria LMS or Curbside",
   "Something else",
 ];
