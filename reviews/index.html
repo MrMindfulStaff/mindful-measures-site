@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client reviews | Mindful Measures</title>
+<meta name="description" content="What clients say about working with Mindful Measures, a Milwaukee software company.">
+<meta property="og:title" content="Client reviews | Mindful Measures">
+<meta property="og:description" content="What clients say about working with Mindful Measures.">
+<meta property="og:image" content="https://mindfulmeasuresinc.com/assets/img/monogram.jpg">
+<meta property="og:url" content="https://mindfulmeasuresinc.com/reviews/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://mindfulmeasuresinc.com/reviews/">
+<meta name="theme-color" content="#050b1f">
+<link rel="icon" href="/assets/brand/mm-font.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .rs-hero { padding: clamp(56px, 8vw, 96px) 0 24px; text-align: center; }
+  .rs-hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); }
+  .rs-hero .sub { margin: 16px auto 0; }
+  .rs-hero .cta-row { margin-top: 26px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .rs-list { padding: 24px 0 clamp(64px, 9vw, 112px); }
+  .rs-grid { columns: 3 320px; column-gap: 22px; }
+  .rs-card { break-inside: avoid; margin: 0 0 22px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px 26px 20px; scroll-margin-top: 90px; }
+  .rs-card:target { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(16,175,152,.25); }
+  .rs-stars { color: #ffc531; font-size: 1.2rem; letter-spacing: 2px; }
+  .rs-stars span { color: rgba(255,255,255,.2); }
+  .rs-card blockquote { margin: 12px 0 0; font-size: 1.05rem; line-height: 1.6; white-space: pre-line; }
+  .rs-card blockquote::before { content: "\201C"; font: 800 2.4rem/0 Sora, sans-serif; color: var(--violet); vertical-align: -.45em; margin-right: 4px; }
+  .rs-who { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+  .rs-who img { width: 44px; height: 44px; object-fit: contain; background: #fff; border-radius: 10px; padding: 4px; }
+  .rs-who b { display: block; font: 600 .98rem Inter, sans-serif; }
+  .rs-who small { color: var(--muted); font-size: .88rem; }
+  .rs-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .rs-foot time { color: var(--muted); font-size: .85rem; }
+  .rs-share { display: inline-flex; align-items: center; gap: 6px; font: 600 .88rem Inter, sans-serif; color: #8fb6ff; text-decoration: none; }
+  .rs-share:hover { text-decoration: underline; }
+  .rs-share svg { width: 16px; height: 16px; }
+  .rs-empty { text-align: center; color: var(--muted); max-width: 560px; margin: 8px auto 0; padding: 36px 24px;
+    border: 1px dashed rgba(255,255,255,.18); border-radius: var(--radius); }
+  .rs-note { text-align: center; color: var(--muted); font-size: .9rem; margin: 28px auto 0; max-width: 640px; }
+  .foot { padding: 24px 0; color: var(--muted); font-size: .9rem; text-align: center; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="/" class="brand" aria-label="Mindful Measures home">
+      <img src="/assets/brand/mm-font.svg" alt="" width="40" height="30">
+      <span>Mindful Measures</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="rs-hero">
+    <div class="wrap">
+      <p class="eyebrow">Client reviews</p>
+      <h1>In our clients' <span class="grad">own words.</span></h1>
+      <p class="sub">Websites, custom platforms and video, built in Milwaukee. Here is what the people we build for say about it.</p>
+      <div class="cta-row">
+        <a class="btn" href="/review">Worked with us? Leave a review</a>
+        <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61570591035166&amp;sk=reviews" target="_blank" rel="noopener">See us on Facebook</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="rs-list">
+    <div class="wrap">
+      <div class="rs-grid" id="list" aria-live="polite"></div>
+      <div class="rs-empty" id="empty" hidden>
+        <p>Our first client reviews are on their way. Worked with us? <a href="/review">Be the first to leave one.</a></p>
+      </div>
+      <p class="rs-note">Every review here is published word for word, with the client's written permission.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">© 2026 Mindful Measures, Incorporated · 4201 N 27th Street, Ste 500 C, Milwaukee, WI 53216 · 414-399-1592</div>
+</footer>
+
+<script>
+  (function () {
+    var list = document.getElementById("list"), empty = document.getElementById("empty");
+    var esc = function (s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+    var fbIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path fill="#fff" d="M13.4 19.5v-6.1h2.1l.3-2.4h-2.4V9.5c0-.7.2-1.2 1.2-1.2h1.3V6.2c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3V11H8.7v2.4h2.1v6.1h2.6z"/></svg>';
+
+    function card(r) {
+      var n = Math.max(1, Math.min(5, Number(r.rating) || 5));
+      var stars = "★".repeat(n) + "<span>" + "★".repeat(5 - n) + "</span>";
+      var url = "https://mindfulmeasuresinc.com/reviews/#" + encodeURIComponent(r.id);
+      var share = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+      var date = r.date ? new Date(r.date + "T12:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" }) : "";
+      return '<article class="rs-card" id="' + esc(r.id) + '">' +
+        '<div class="rs-stars" aria-label="' + n + ' out of 5 stars">' + stars + '</div>' +
+        '<blockquote>' + esc(r.review) + '</blockquote>' +
+        '<div class="rs-who">' + (r.logo ? '<img src="' + esc(r.logo) + '" alt="">' : '') +
+          '<div><b>' + esc(r.credit) + '</b>' + (r.project ? '<small>' + esc(r.project) + '</small>' : '') + '</div></div>' +
+        '<div class="rs-foot"><time>' + esc(date) + '</time>' +
+          '<a class="rs-share" href="' + share + '" target="_blank" rel="noopener">' + fbIcon + 'Share</a></div>' +
+        '</article>';
+    }
+
+    fetch("/reviews/approved.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .catch(function () { return []; })
+      .then(function (rows) {
+        rows = Array.isArray(rows) ? rows.filter(function (r) { return r && r.id && r.review && r.credit; }) : [];
+        rows.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+        if (!rows.length) { empty.hidden = false; return; }
+        list.innerHTML = rows.map(card).join("");
+        if (location.hash) { var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+      });
+  })();
+</script>
+</body>
+</html>
