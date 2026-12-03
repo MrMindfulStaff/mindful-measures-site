@@ -107,11 +107,18 @@
         '</article>';
     }
 
-    fetch("/reviews/approved.json", { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .catch(function () { return []; })
-      .then(function (rows) {
-        rows = Array.isArray(rows) ? rows.filter(function (r) { return r && r.id && r.review && r.credit; }) : [];
+    var load = function (u) {
+      return fetch(u, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+    };
+    // Approved through the review desk (/api/reviews), plus any added by hand to approved.json.
+    Promise.all([load("/api/reviews"), load("/reviews/approved.json")])
+      .then(function (both) {
+        var seen = {}, rows = [];
+        both.forEach(function (list) {
+          (Array.isArray(list) ? list : []).forEach(function (r) {
+            if (r && r.id && r.review && r.credit && !seen[r.id]) { seen[r.id] = 1; rows.push(r); }
+          });
+        });
         rows.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
         if (!rows.length) { empty.hidden = false; return; }
         list.innerHTML = rows.map(card).join("");

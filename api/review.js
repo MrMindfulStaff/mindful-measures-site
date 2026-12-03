@@ -1,7 +1,7 @@
 // Client reviews from /review. Every review is saved privately; NOTHING is
-// published automatically. A review appears on /reviews only after Reginald
-// approves it and it is added to reviews/approved.json (see
-// tools/reviews/README.md). If the client ticked a permission box, this
+// published automatically. A review appears on /reviews (and the Facebook
+// Page) only after Reginald presses Approve on /api/review-approve, linked
+// from the team email (see tools/reviews/README.md). If the client ticked a permission box, this
 // submission is also their written permission: the exact wording they agreed
 // to is stored with the review and emailed back to them.
 //
@@ -12,6 +12,7 @@
 
 import { put } from "@vercel/blob";
 import { sendMail, esc } from "./_mail.js";
+import { approveUrl, inboxUrl } from "./_reviews.js";
 
 // Keep in step with the wording on review/index.html. Bump the version when
 // the wording changes so every saved record says what the person agreed to.
@@ -116,19 +117,29 @@ export default async function handler(req, res) {
   const permHtml = lines.length
     ? `<p><b>They gave written permission to:</b></p><ul>${lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul><p>Credited as: <b>${esc(credit)}</b><br><span style="color:#666">${esc(TERMS)}</span></p>`
     : `<p><b>No permission to publish:</b> keep this review private.</p>`;
-  const publishHow = r.permissions.includes("publish")
-    ? `To put it on mindfulmeasuresinc.com/reviews, show them how it will look first, then ask Claude to "publish review ${id}" (it adds the review to reviews/approved.json).`
-    : "";
+  const canPublish = r.permissions.includes("publish");
+  const approveLink = approveUrl(id);
+  const inboxLink = inboxUrl();
+  const publishHow = canPublish
+    ? `Review & approve (website + Facebook): ${approveLink}\nShow them how it will look first. Nothing is public until you press Approve on that page.`
+    : `Open it: ${approveLink}`;
+  const buttons = `<p style="margin:18px 0 6px">${
+    canPublish
+      ? `<a href="${esc(approveLink)}" style="display:inline-block;padding:12px 20px;border-radius:999px;background:#6c30fc;color:#fff;text-decoration:none;font-weight:600">Review &amp; approve</a> `
+      : ""
+  }<a href="${esc(inboxLink)}" style="display:inline-block;padding:12px 20px;border-radius:999px;border:1px solid #6c30fc;color:#6c30fc;text-decoration:none;font-weight:600">All reviews</a></p>${
+    canPublish ? `<p style="color:#666;font-size:13px;margin:0">Nothing is public until you press Approve on that page. Show them how it will look first.</p>` : ""
+  }`;
 
   const team = process.env.INTAKE_TO || "info@reignos.com";
   const notified = await sendMail({
     to: team,
     subject: `New review ${stars(r.rating)} from ${r.name}${r.organization ? `, ${r.organization}` : ""}${r.permissions.includes("publish") ? " (may publish)" : ""}`,
-    text: `New review ${id} (${r.rating}/5) from ${r.name}${r.title ? `, ${r.title}` : ""}${r.organization ? `, ${r.organization}` : ""} <${r.email}>\nProject: ${r.project || "-"}\nReceived: ${receivedAt}\n\n"${r.review}"\n\n${permText}\n\n${publishHow}`,
+    text: `New review ${id} (${r.rating}/5) from ${r.name}${r.title ? `, ${r.title}` : ""}${r.organization ? `, ${r.organization}` : ""} <${r.email}>\nProject: ${r.project || "-"}\nReceived: ${receivedAt}\n\n"${r.review}"\n\n${permText}\n\n${publishHow}\nAll reviews: ${inboxLink}`,
     html: `<div style="font-family:sans-serif;line-height:1.5"><h2 style="margin:0 0 8px">New review <span style="color:#e0a100">${stars(r.rating)}</span></h2>
 <p><b>${esc(r.name)}</b>${r.title ? `, ${esc(r.title)}` : ""}${r.organization ? `, <b>${esc(r.organization)}</b>` : ""} &lt;${esc(r.email)}&gt;<br>Project: ${esc(r.project || "-")}<br>Received: ${esc(receivedAt)} · review ${esc(id)}</p>
 <blockquote style="border-left:3px solid #6c30fc;margin:0;padding:6px 14px;white-space:pre-wrap">${esc(r.review)}</blockquote>
-${permHtml}${publishHow ? `<p>${esc(publishHow)}</p>` : ""}
+${permHtml}${buttons}
 <p style="color:#888;font-size:12px">Saved privately as reviews/${esc(id)}.json. Nothing is published automatically.</p></div>`,
     replyTo: r.email,
   });
