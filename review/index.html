@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leave a review | Mindful Measures</title>
-<meta name="description" content="Thank you for working with Mindful Measures. Leave us a quick review.">
+<meta name="description" content="Thank you for working with Mindful Measures. Leave us a quick Google review.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#050b1f">
 <link rel="icon" href="/assets/brand/mm-font.svg" type="image/svg+xml">
@@ -17,15 +17,11 @@
      Once the Mindful Measures Inc. Google Business Profile is verified,
      paste its "Ask for reviews" link between the quotes, for example:
        var REVIEW_URL = "https://g.page/r/XXXXXXXXXXXX/review";
-     Left empty, this page shows a polite holding message instead of
-     redirecting. Visitors land here from the QR code on the review card
-     (https://mindfulmeasuresinc.com/review).
+     Left empty, step 1 shows a polite "opening soon" message instead of
+     the Google button. Visitors land here from the QR code on the review
+     card and from texted links (https://mindfulmeasuresinc.com/review).
      ================================================================ */
   var REVIEW_URL = "";
-
-  if (/^https:\/\//.test(REVIEW_URL)) {
-    window.location.replace(REVIEW_URL);
-  }
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,21 +29,56 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <style>
-  body { min-height: 100vh; display: flex; flex-direction: column; }
-  .review { flex: 1; display: grid; place-items: center; padding: 48px 0 72px; }
-  .review-card {
-    width: min(560px, 100% - 32px); text-align: center;
-    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: clamp(32px, 6vw, 56px) clamp(24px, 5vw, 48px);
-  }
-  .review-card img.mark { width: 96px; height: auto; margin: 0 auto 24px; }
-  .review-card h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); }
-  .review-card p { color: var(--muted); margin: 16px 0 0; }
-  .review-card .cta-row { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .review-card .going { display: none; }
-  .redirecting .review-card .going { display: block; }
-  .redirecting .review-card .holding { display: none; }
-  .foot { padding: 24px 0; color: var(--muted); font-size: .9rem; text-align: center; }
+  .rv-hero { padding: clamp(48px, 8vw, 88px) 0 28px; text-align: center; }
+  .rv-hero img.mark { width: 84px; height: auto; margin: 0 auto 22px; }
+  .rv-hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); }
+  .rv-hero .sub { margin: 16px auto 0; }
+  .rv-steps { padding: 20px 0 clamp(64px, 9vw, 112px); }
+  .rv-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 22px; align-items: start; }
+  @media (max-width: 860px) { .rv-grid { grid-template-columns: 1fr; } }
+  .rv-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 4vw, 36px); }
+  .rv-card h2 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
+  .rv-num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; margin-bottom: 14px;
+    font: 700 .95rem Sora, sans-serif; color: #fff; background: linear-gradient(90deg, var(--violet), var(--magenta)); }
+  .rv-num.teal { background: var(--teal); }
+  .rv-card p { color: var(--muted); margin: 12px 0 0; }
+  .rv-card .cta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .rv-tips { margin: 22px 0 0; padding: 18px 20px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+  .rv-tips b { display: block; font: 600 .95rem Inter, sans-serif; color: var(--text); margin-bottom: 6px; }
+  .rv-tips ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: .95rem; }
+  .rv-soon { margin-top: 22px; padding: 16px 18px; border-radius: 14px; border: 1px dashed rgba(16,175,152,.5); color: var(--text); font-size: .98rem; }
+  .is-live .rv-soon, .rv-live { display: none; }
+  .is-live .rv-live { display: block; }
+  .rv-optional { font: 600 .75rem/1 Inter, sans-serif; text-transform: uppercase; letter-spacing: .14em; color: var(--teal); margin-left: 10px; vertical-align: middle; }
+
+  form.rv-form { margin-top: 20px; display: grid; gap: 16px; }
+  .rv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .rv-row { grid-template-columns: 1fr; } }
+  .rv-form label.f { display: block; font: 500 .92rem Inter, sans-serif; color: var(--text); }
+  .rv-form label.f small { color: var(--muted); font-weight: 400; }
+  .rv-form label.f input, .rv-form label.f textarea { display: block; margin-top: 6px; }
+  .rv-form input[type=text], .rv-form input[type=email], .rv-form textarea {
+    width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.16);
+    background: rgba(5,11,31,.6); color: var(--text); font: 400 1rem Inter, sans-serif; }
+  .rv-form textarea { min-height: 110px; resize: vertical; }
+  .rv-form input:focus, .rv-form textarea:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: transparent; }
+  fieldset.rv-perms { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 16px; margin: 0; }
+  fieldset.rv-perms legend { padding: 0 6px; font: 600 .95rem Inter, sans-serif; }
+  .rv-check { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; cursor: pointer; color: var(--text); }
+  .rv-check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--violet); flex: none; }
+  .rv-check span small { display: block; color: var(--muted); font-size: .88rem; }
+  .rv-quote[hidden] { display: none; }
+  .rv-terms { font-size: .9rem; color: var(--muted); margin: 0; }
+  .rv-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .rv-errors { display: none; padding: 12px 16px; border-radius: 12px; background: rgba(224,0,242,.1); border: 1px solid rgba(224,0,242,.4); color: #fbd6ff; font-size: .95rem; }
+  .rv-errors.show { display: block; }
+  .rv-errors ul { margin: 0; padding-left: 18px; }
+  .rv-done { display: none; text-align: center; padding: 16px 0 4px; }
+  .rv-done h3 { font-size: 1.4rem; }
+  .sent form.rv-form { display: none; }
+  .sent .rv-done { display: block; }
+  .rv-both { text-align: center; color: var(--muted); font-size: .92rem; margin: 22px auto 0; max-width: 640px; }
+  .foot { padding: 24px 0; color: var(--muted); font-size: .9rem; text-align: center; border-top: 1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -60,36 +91,154 @@
   </div>
 </header>
 
-<main class="review">
-  <div class="review-card">
-    <img class="mark" src="/assets/brand/mm-font.svg" alt="" width="96" height="71">
-
-    <div class="going">
-      <h1>Thank you!</h1>
-      <p>Taking you to our review page now…</p>
-      <div class="cta-row"><a class="btn" id="go" href="/">Open the review page</a></div>
-    </div>
-
-    <div class="holding">
+<main>
+  <section class="rv-hero">
+    <div class="wrap">
+      <img class="mark" src="/assets/brand/mm-font.svg" alt="" width="84" height="62">
+      <p class="eyebrow">Thank you</p>
       <h1>Thank you for working <span class="grad">with us.</span></h1>
-      <p>Our review page is almost ready. Please check back in a few days, or tell us how we did directly. We read every note.</p>
-      <div class="cta-row">
-        <a class="btn" href="mailto:info@mindfulmeasuresinc.com?subject=Feedback%20for%20Mindful%20Measures">Send us a note</a>
-        <a class="btn btn-ghost" href="/">Visit our site</a>
-      </div>
+      <p class="sub">Your words help other organizations find a team they can trust. It takes about a minute.</p>
     </div>
-  </div>
+  </section>
+
+  <section class="rv-steps">
+    <div class="wrap">
+      <div class="rv-grid">
+
+        <!-- STEP 1: everyone gets the Google link, no conditions -->
+        <article class="rv-card" id="google" aria-labelledby="g-title">
+          <span class="rv-num">1</span>
+          <h2 id="g-title">Leave a Google review</h2>
+          <p>Tell other people what it was like to work with us. Any Google account works, and you can be as brief as you like.</p>
+
+          <div class="rv-live">
+            <div class="cta"><a class="btn" id="g-btn" href="/" target="_blank" rel="noopener">Write a Google review
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14V3zM5 5h5v2H5v12h12v-5h2v7H3V5h2z"/></svg></a></div>
+          </div>
+          <div class="rv-soon" role="status">Our Google review page opens in the next few days. Please check back soon, or <a href="mailto:info@mindfulmeasuresinc.com?subject=Feedback%20for%20Mindful%20Measures">send us a note</a> in the meantime. We read every one.</div>
+
+          <div class="rv-tips">
+            <b>Not sure what to write?</b>
+            <ul>
+              <li>What we built or made for you</li>
+              <li>What it changed for you or your team</li>
+              <li>What working with us was like</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STEP 2: optional written permission to name and quote -->
+        <article class="rv-card" id="permission" aria-labelledby="p-title">
+          <span class="rv-num teal">2</span>
+          <h2 id="p-title">May we share your words? <span class="rv-optional">Optional</span></h2>
+          <p>We only name a client or quote them with written permission. If you are happy for us to, tell us exactly what is okay below. We will email you a copy, and nothing goes public until you have seen the exact wording.</p>
+
+          <form class="rv-form" novalidate>
+            <div class="rv-errors" role="alert" aria-live="assertive"></div>
+            <div class="rv-row">
+              <label class="f">Your name <input type="text" name="name" autocomplete="name" required></label>
+              <label class="f">Your title <small>(optional)</small><input type="text" name="title" autocomplete="organization-title"></label>
+            </div>
+            <div class="rv-row">
+              <label class="f">Organization <input type="text" name="organization" autocomplete="organization" required></label>
+              <label class="f">Email <small>(we send your copy here)</small><input type="email" name="email" autocomplete="email" required></label>
+            </div>
+            <label class="f">What we built or made for you <small>(optional)</small><input type="text" name="project" placeholder="For example: our website, a training platform, a promo video"></label>
+
+            <fieldset class="rv-perms">
+              <legend>You are welcome to:</legend>
+              <label class="rv-check"><input type="checkbox" name="permissions" value="name"><span>Name our organization as a Mindful Measures client</span></label>
+              <label class="rv-check"><input type="checkbox" name="permissions" value="quote"><span>Quote our words, credited as written below<small>Your Google review, or a sentence or two written here.</small></span></label>
+              <label class="rv-check"><input type="checkbox" name="permissions" value="logo"><span>Show our logo next to the quote or client list</span></label>
+            </fieldset>
+
+            <div class="rv-quote" hidden>
+              <label class="f">Words we may quote <small>Paste your review, or write what you would like us to share.</small>
+                <textarea name="quote" maxlength="2000"></textarea></label>
+              <label class="f" style="margin-top:14px">Credit me as <small>(optional; leave blank to use your name, title and organization)</small>
+                <input type="text" name="credit" placeholder="For example: Jordan Vale, Executive Director"></label>
+            </div>
+
+            <p class="rv-terms">Where: the Mindful Measures website, proposals, presentations and social media. Mindful Measures will show you the exact wording before anything is published, and you can withdraw this permission at any time by emailing info@mindfulmeasuresinc.com.</p>
+
+            <label class="rv-check"><input type="checkbox" name="confirm" value="yes"><span>I can give this permission on behalf of my organization.</span></label>
+            <div class="rv-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <div><button class="btn" type="submit">Give permission</button></div>
+          </form>
+
+          <div class="rv-done" role="status">
+            <h3>Thank you!</h3>
+            <p>We emailed you a copy of what you agreed to. Reply to it any time to change or withdraw your permission.</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="rv-both">The two steps are separate: you can leave a review without giving permission, or give permission without leaving a review.</p>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap">© 2026 Mindful Measures, Incorporated · Milwaukee, Wisconsin</div>
+  <div class="wrap">© 2026 Mindful Measures, Incorporated · 4201 N 27th Street, Ste 500 C, Milwaukee, WI 53216 · 414-399-1592</div>
 </footer>
 
 <script>
+  // Step 1: show the Google button once the link is set.
   if (/^https:\/\//.test(REVIEW_URL)) {
-    document.body.classList.add("redirecting");
-    document.getElementById("go").href = REVIEW_URL;
+    document.body.classList.add("is-live");
+    document.getElementById("g-btn").href = REVIEW_URL;
   }
+
+  // Step 2: permission form.
+  (function () {
+    var card = document.getElementById("permission");
+    var form = card.querySelector("form");
+    var errBox = form.querySelector(".rv-errors");
+    var quoteBox = form.querySelector(".rv-quote");
+    var quoteTick = form.querySelector('input[value="quote"]');
+    var btn = form.querySelector('button[type="submit"]');
+    var started = Date.now();
+
+    quoteTick.addEventListener("change", function () { quoteBox.hidden = !quoteTick.checked; });
+
+    function showErrors(list) {
+      errBox.innerHTML = "<ul>" + list.map(function (e) {
+        return "<li>" + e.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }) + "</li>";
+      }).join("") + "</ul>";
+      errBox.classList.add("show");
+      errBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      errBox.classList.remove("show");
+      var fd = new FormData(form);
+      var data = {
+        name: fd.get("name") || "", title: fd.get("title") || "", organization: fd.get("organization") || "",
+        email: fd.get("email") || "", project: fd.get("project") || "",
+        permissions: fd.getAll("permissions"), quote: fd.get("quote") || "", credit: fd.get("credit") || "",
+        confirm: fd.get("confirm") === "yes", website: fd.get("website") || "", elapsedMs: Date.now() - started
+      };
+      var errs = [];
+      if (!data.name.trim()) errs.push("Your name is required.");
+      if (!data.organization.trim()) errs.push("Your organization is required.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email.trim())) errs.push("A valid email address is required, so we can send you a copy.");
+      if (!data.permissions.length) errs.push("Tick at least one thing you are happy for us to do.");
+      if (data.permissions.indexOf("quote") > -1 && data.quote.trim().length < 5) errs.push("Add the words you are happy for us to quote.");
+      if (!data.confirm) errs.push("Tick the box confirming you can give this permission for your organization.");
+      if (errs.length) return showErrors(errs);
+
+      btn.disabled = true; btn.textContent = "Sending…";
+      fetch("/api/review-permission", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (j) {
+          if (j && j.ok) { card.classList.add("sent"); card.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+          showErrors((j && j.errors) || ["Something went wrong. Please try again, or email info@mindfulmeasuresinc.com."]);
+        })
+        .catch(function () { showErrors(["We could not reach our server. Please try again in a minute."]); })
+        .finally(function () { btn.disabled = false; btn.textContent = "Give permission"; });
+    });
+  })();
 </script>
 </body>
 </html>
