@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave a review | Mindful Measures</title>
+<meta name="description" content="Thank you for working with Mindful Measures. Leave us a quick review.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050b1f">
+<link rel="icon" href="/assets/brand/mm-font.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+<script>
+  /* ================================================================
+     REVIEW LINK SETTING  (the only thing to fill in on this page)
+     ----------------------------------------------------------------
+     Once the Mindful Measures Inc. Google Business Profile is verified,
+     paste its "Ask for reviews" link between the quotes, for example:
+       var REVIEW_URL = "https://g.page/r/XXXXXXXXXXXX/review";
+     Left empty, this page shows a polite holding message instead of
+     redirecting. Visitors land here from the QR code on the review card
+     (https://mindfulmeasuresinc.com/review).
+     ================================================================ */
+  var REVIEW_URL = "";
+
+  if (/^https:\/\//.test(REVIEW_URL)) {
+    window.location.replace(REVIEW_URL);
+  }
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  .review { flex: 1; display: grid; place-items: center; padding: 48px 0 72px; }
+  .review-card {
+    width: min(560px, 100% - 32px); text-align: center;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: clamp(32px, 6vw, 56px) clamp(24px, 5vw, 48px);
+  }
+  .review-card img.mark { width: 96px; height: auto; margin: 0 auto 24px; }
+  .review-card h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); }
+  .review-card p { color: var(--muted); margin: 16px 0 0; }
+  .review-card .cta-row { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .review-card .going { display: none; }
+  .redirecting .review-card .going { display: block; }
+  .redirecting .review-card .holding { display: none; }
+  .foot { padding: 24px 0; color: var(--muted); font-size: .9rem; text-align: center; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="/" class="brand" aria-label="Mindful Measures home">
+      <img src="/assets/brand/mm-font.svg" alt="" width="40" height="30">
+      <span>Mindful Measures</span>
+    </a>
+  </div>
+</header>
+
+<main class="review">
+  <div class="review-card">
+    <img class="mark" src="/assets/brand/mm-font.svg" alt="" width="96" height="71">
+
+    <div class="going">
+      <h1>Thank you!</h1>
+      <p>Taking you to our review page now…</p>
+      <div class="cta-row"><a class="btn" id="go" href="/">Open the review page</a></div>
+    </div>
+
+    <div class="holding">
+      <h1>Thank you for working <span class="grad">with us.</span></h1>
+      <p>Our review page is almost ready. Please check back in a few days, or tell us how we did directly. We read every note.</p>
+      <div class="cta-row">
+        <a class="btn" href="mailto:info@mindfulmeasuresinc.com?subject=Feedback%20for%20Mindful%20Measures">Send us a note</a>
+        <a class="btn btn-ghost" href="/">Visit our site</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">© 2026 Mindful Measures, Incorporated · Milwaukee, Wisconsin</div>
+</footer>
+
+<script>
+  if (/^https:\/\//.test(REVIEW_URL)) {
+    document.body.classList.add("redirecting");
+    document.getElementById("go").href = REVIEW_URL;
+  }
+</script>
+</body>
+</html>
