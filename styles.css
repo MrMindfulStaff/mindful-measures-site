@@ -325,3 +325,17 @@ dialog::backdrop { background: rgba(2, 5, 15, .88); backdrop-filter: blur(6px); 
 [hidden] { display: none !important; }
 .radios label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 .field .radios input { width: 18px; height: 18px; padding: 0; margin: 0; }
+
+/* site footer */
+.foot-map { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 32px; padding: 8px 0 28px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+.foot-map b { display: block; color: var(--text); font: 600 .95rem Sora, sans-serif; margin-bottom: 10px; }
+.foot-map ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.foot-map a { color: var(--muted); text-decoration: none; }
+.foot-map a:hover { color: var(--text); text-decoration: underline; }
+.foot-map address { margin: 0; font-size: .9rem; line-height: 1.6; }
+.foot-brand { display: flex; align-items: center; gap: 10px; font: 700 1.05rem Sora, sans-serif; color: var(--text); margin-bottom: 12px; }
+.foot-brand img { width: 36px; height: auto; }
+@media (max-width: 960px) { .foot-map { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .foot-map { grid-template-columns: 1fr; } }
+.more { display: inline-block; margin-top: 18px; color: var(--teal); font-weight: 600; text-decoration: none; }
+.more:hover { text-decoration: underline; }
