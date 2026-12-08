@@ -16,7 +16,8 @@ const NEEDS = [
   "AI assistant or automation",
   "REIGN demo",
   "Executive Intelligence Systems demo",
-  "ROSE, BES, Victoria LMS or Curbside",
+  "Milele Rose, BES, Victoria LMS or Curbside",
+  "ROSE, BES, Victoria LMS or Curbside", // the old label, for pages still open in a browser
   "Something else",
 ];
 const TIMELINES = ["As soon as possible", "Within 1 to 3 months", "Within 3 to 6 months", "Just exploring"];
@@ -135,7 +136,8 @@ export default async function handler(req, res) {
   }
 
   const team = process.env.INTAKE_TO || "info@reignos.com";
-  const list = rows(r);
+  // Which page the form was sent from (for example "ai-for-small-business"), so search leads can be told apart.
+  const list = [...rows(r), ...(record.source ? [["Sent from", record.source]] : [])];
   const teamText = `New project request (${id})\n\n${list.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nAbout the project:\n${r.details}`;
   const teamHtml = `<h2 style="font-family:sans-serif">New project request</h2>
 <table style="font-family:sans-serif;border-collapse:collapse">${list
