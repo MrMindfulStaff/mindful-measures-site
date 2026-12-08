@@ -226,6 +226,8 @@
           </div>
           <label class="field"><span>What do you run, and what keeps landing on your desk? *</span>
             <textarea name="details" rows="5" maxlength="4000" required placeholder="A few sentences is plenty."></textarea></label>
+          <label class="field"><span>How did you hear about us? (optional)</span>
+            <select name="heardAbout"><option value="">Choose one</option><option>LinkedIn</option><option>Google or Bing search</option><option>Referred by someone</option><option>Email</option><option>Event or meeting</option><option>Other</option></select></label>
           <label class="hp" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
           <p class="form-error" role="alert" hidden></p>
           <div class="intake-nav"><button type="submit" class="btn">Request my demo</button></div>
@@ -299,9 +301,17 @@
     errBox.textContent = msg; errBox.hidden = false;
     if (name) form.elements[name].focus();
   };
-  // Say which campaign sent them, so the request email carries it.
-  const utm = new URLSearchParams(location.search).get('utm_campaign') || '';
-  const heardFrom = /^[\w-]{1,40}$/.test(utm) ? 'Campaign: ' + utm : '';
+  // Which link brought them (utm_source, utm_medium, utm_campaign), kept for the visit so a request
+  // sent from a later page still counts. The homepage and assets/site.js do the same.
+  const utm = (() => {
+    const q = new URLSearchParams(location.search), ok = v => /^[\w.-]{1,60}$/.test(v || '') ? v : '';
+    let u = { source: ok(q.get('utm_source')), medium: ok(q.get('utm_medium')), campaign: ok(q.get('utm_campaign')) };
+    try {
+      if (u.source || u.medium || u.campaign) sessionStorage.setItem('mm-utm', JSON.stringify(u));
+      else u = JSON.parse(sessionStorage.getItem('mm-utm') || 'null') || u;
+    } catch (e) {}
+    return u;
+  })();
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -317,7 +327,8 @@
         body: JSON.stringify({
           needs: ['Executive Intelligence Systems demo'],
           name: val('name'), email: val('email'), organization: val('organization'), phone: val('phone'),
-          details: val('details'), contactBy: 'Email', heardFrom, website: val('website'),
+          details: val('details'), contactBy: 'Email', heardAbout: val('heardAbout'), website: val('website'),
+          utmSource: utm.source, utmMedium: utm.medium, utmCampaign: utm.campaign,
           source: 'executive-intelligence', elapsedMs: Date.now() - openedAt,
         }),
       });
