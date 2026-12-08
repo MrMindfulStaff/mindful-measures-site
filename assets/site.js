@@ -30,9 +30,17 @@
   const back = form.querySelector('[data-back]');
   const next = form.querySelector('[data-next]');
   const page = document.body.dataset.page || 'page';
-  // Say which campaign sent them, so the request email carries it.
-  const utm = new URLSearchParams(location.search).get('utm_campaign') || '';
-  const campaign = /^[\w-]{1,40}$/.test(utm) ? 'Campaign: ' + utm : '';
+  // Which link brought them (utm_source, utm_medium, utm_campaign), kept for the visit so a request
+  // sent from a later page still counts. The homepage and /executive-intelligence do the same.
+  const utm = (() => {
+    const q = new URLSearchParams(location.search), ok = v => /^[\w.-]{1,60}$/.test(v || '') ? v : '';
+    let u = { source: ok(q.get('utm_source')), medium: ok(q.get('utm_medium')), campaign: ok(q.get('utm_campaign')) };
+    try {
+      if (u.source || u.medium || u.campaign) sessionStorage.setItem('mm-utm', JSON.stringify(u));
+      else u = JSON.parse(sessionStorage.getItem('mm-utm') || 'null') || u;
+    } catch (e) {}
+    return u;
+  })();
   let step = 1, openedAt = 0, source = page;
 
   const show = n => {
@@ -82,14 +90,14 @@
     if (step < 3) return show(step + 1);
     next.disabled = true; next.textContent = 'Sending…';
     try {
-      const heard = [val('heardFrom'), campaign].filter(Boolean).join(' · ');
       const r = await fetch('/api/intake', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           needs: needs(), details: val('details'), timeline: val('timeline'), budget: val('budget'), link: val('link'),
           name: val('name'), organization: val('organization'), email: val('email'), phone: val('phone'),
-          contactBy: val('contactBy'), heardFrom: heard, website: val('website'),
+          contactBy: val('contactBy'), heardAbout: val('heardAbout'), heardFrom: val('heardFrom'), website: val('website'),
+          utmSource: utm.source, utmMedium: utm.medium, utmCampaign: utm.campaign,
           source, elapsedMs: Date.now() - openedAt,
         }),
       });

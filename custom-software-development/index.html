@@ -447,7 +447,11 @@
           <label><input type="radio" name="contactBy" value="Text message"> Text message</label>
         </div>
       </div>
-      <label class="field"><span>How did you hear about us? (optional)</span><input name="heardFrom" type="text" maxlength="200" placeholder="Google, LinkedIn, a friend…"></label>
+      <div class="two">
+        <label class="field"><span>How did you hear about us? (optional)</span>
+          <select name="heardAbout"><option value="">Choose one</option><option>LinkedIn</option><option>Google or Bing search</option><option>Referred by someone</option><option>Email</option><option>Event or meeting</option><option>Other</option></select></label>
+        <label class="field"><span>Who referred you, or where? (optional)</span><input name="heardFrom" type="text" maxlength="200" placeholder="A name, a post, an event…"></label>
+      </div>
       <label class="hp" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
     </fieldset>
     <div class="step done" data-step="4" hidden>

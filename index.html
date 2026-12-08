@@ -406,7 +406,11 @@
           <label><input type="radio" name="contactBy" value="Text message"> Text message</label>
         </div>
       </div>
-      <label class="field"><span>How did you hear about us? (optional)</span><input name="heardFrom" type="text" maxlength="200"></label>
+      <div class="two">
+        <label class="field"><span>How did you hear about us? (optional)</span>
+          <select name="heardAbout"><option value="">Choose one</option><option>LinkedIn</option><option>Google or Bing search</option><option>Referred by someone</option><option>Email</option><option>Event or meeting</option><option>Other</option></select></label>
+        <label class="field"><span>Who referred you, or where? (optional)</span><input name="heardFrom" type="text" maxlength="200" placeholder="A name, a post, an event…"></label>
+      </div>
       <label class="hp" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
     </fieldset>
 
@@ -455,6 +459,17 @@
   const back = form.querySelector('[data-back]');
   const next = form.querySelector('[data-next]');
   let step = 1, openedAt = 0, source = '';
+  // Which link brought them (utm_source, utm_medium, utm_campaign), kept for the visit so a request
+  // sent from a later page still counts. assets/site.js and /executive-intelligence do the same.
+  const utm = (() => {
+    const q = new URLSearchParams(location.search), ok = v => /^[\w.-]{1,60}$/.test(v || '') ? v : '';
+    let u = { source: ok(q.get('utm_source')), medium: ok(q.get('utm_medium')), campaign: ok(q.get('utm_campaign')) };
+    try {
+      if (u.source || u.medium || u.campaign) sessionStorage.setItem('mm-utm', JSON.stringify(u));
+      else u = JSON.parse(sessionStorage.getItem('mm-utm') || 'null') || u;
+    } catch (e) {}
+    return u;
+  })();
 
   const show = n => {
     step = n;
@@ -509,7 +524,8 @@
         body: JSON.stringify({
           needs: needs(), details: val('details'), timeline: val('timeline'), budget: val('budget'), link: val('link'),
           name: val('name'), organization: val('organization'), email: val('email'), phone: val('phone'),
-          contactBy: val('contactBy'), heardFrom: val('heardFrom'), website: val('website'),
+          contactBy: val('contactBy'), heardAbout: val('heardAbout'), heardFrom: val('heardFrom'), website: val('website'),
+          utmSource: utm.source, utmMedium: utm.medium, utmCampaign: utm.campaign,
           source, elapsedMs: Date.now() - openedAt,
         }),
       });

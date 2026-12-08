@@ -23,8 +23,11 @@ const NEEDS = [
 const TIMELINES = ["As soon as possible", "Within 1 to 3 months", "Within 3 to 6 months", "Just exploring"];
 const BUDGETS = ["Under $5,000", "$5,000 to $15,000", "$15,000 to $50,000", "Over $50,000", "Not sure yet"];
 const CONTACT = ["Email", "Phone call", "Text message"];
+const HEARD = ["LinkedIn", "Google or Bing search", "Referred by someone", "Email", "Event or meeting", "Other"];
 
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+// utm_source, utm_medium and utm_campaign from the link they arrived on (for example linkedin / post).
+const utm = (v) => (typeof v === "string" && /^[\w.-]{1,60}$/.test(v) ? v : "");
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -41,7 +44,11 @@ function clean(body) {
     phone: str(body.phone, 40),
     organization: str(body.organization, 160),
     contactBy: CONTACT.includes(body.contactBy) ? body.contactBy : "Email",
+    heardAbout: HEARD.includes(body.heardAbout) ? body.heardAbout : "",
     heardFrom: str(body.heardFrom, 200),
+    utmSource: utm(body.utmSource),
+    utmMedium: utm(body.utmMedium),
+    utmCampaign: utm(body.utmCampaign),
   };
   const errors = [];
   if (!needs.length) errors.push("Choose at least one thing we can help with.");
@@ -63,8 +70,17 @@ function rows(r) {
     ["Timeline", r.timeline],
     ["Budget", r.budget],
     ["Current site or link", r.link],
+    ["Heard about us", r.heardAbout],
     ["Heard about us from", r.heardFrom],
+    ["Source", trafficSource(r)],
+    ["Campaign", r.utmCampaign],
   ].filter(([, v]) => v);
+}
+
+// "linkedin / post", or just "linkedin" when the link had no utm_medium.
+function trafficSource(r) {
+  if (!r.utmSource && !r.utmMedium) return "";
+  return r.utmMedium ? `${r.utmSource || "(none)"} / ${r.utmMedium}` : r.utmSource;
 }
 
 async function sendMail({ to, subject, text, html, replyTo }) {
