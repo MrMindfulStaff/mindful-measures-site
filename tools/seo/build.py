@@ -48,6 +48,7 @@ ORG = {
         "community platform and Curbside."
     ),
     "address": ADDRESS,
+    "telephone": "+1-414-399-1592",
     "areaServed": [
         {"@type": "City", "name": "Milwaukee"},
         {"@type": "State", "name": "Wisconsin"},
@@ -77,7 +78,7 @@ FOOTER = """<footer class="foot">
     <div class="foot-map">
       <div>
         <a class="foot-brand" href="/"><img src="/assets/brand/mm-font.svg" alt="" width="36" height="27">Mindful Measures</a>
-        <address>Mindful Measures, Incorporated<br>4201 North 27th Street, Suite 500B<br>Milwaukee, WI 53216</address>
+        <address>Mindful Measures, Incorporated<br>4201 North 27th Street, Suite 500B<br>Milwaukee, WI 53216<br><a href="tel:+14143991592">(414) 399-1592</a></address>
       </div>
       <div><b>Services</b><ul>
         <li><a href="/ai-for-small-business">AI for small business</a></li>
