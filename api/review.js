@@ -150,7 +150,7 @@ ${permHtml}${buttons}
     lines.length
       ? `You gave us permission to:\n${lines.map((l) => `- ${l}`).join("\n")}\nCredited as: ${credit}\n${TERMS}\n\n`
       : "You did not give us permission to publish it, so it stays private with our team.\n\n"
-  }If you would like to share it with others too, you can paste it on our Facebook page: https://www.facebook.com/profile.php?id=61570591035166&sk=reviews\n\nTo change anything, just reply to this email.\n\nReginald Reed\nMindful Measures Inc.\n414-399-1592 · info@mindfulmeasuresinc.com`;
+  }If you would like to share it with others too, you can paste it on our Facebook page: https://www.facebook.com/profile.php?id=61570591035166&sk=reviews\n\nTo change anything, just reply to this email.\n\nReginald Reed\nMindful Measures Inc.\n414-600-3745 · info@mindfulmeasuresinc.com`;
   const copyHtml = `<div style="font-family:sans-serif;line-height:1.5"><p>Hi ${esc(first)},</p>
 <p>Thank you for your review of Mindful Measures. Here is a copy:</p>
 <p style="color:#e0a100;font-size:18px;margin:0">${stars(r.rating)}</p>
@@ -162,7 +162,7 @@ ${
 }
 <p>If you would like to share it with others too, you can paste it on <a href="https://www.facebook.com/profile.php?id=61570591035166&amp;sk=reviews">our Facebook page</a>.</p>
 <p>To change anything, just reply to this email.</p>
-<p>Reginald Reed<br>Mindful Measures Inc.<br>414-399-1592 · info@mindfulmeasuresinc.com</p></div>`;
+<p>Reginald Reed<br>Mindful Measures Inc.<br>414-600-3745 · info@mindfulmeasuresinc.com</p></div>`;
   const copied = await sendMail({ to: r.email, subject: "Thank you for your review | Mindful Measures", text: copyText, html: copyHtml, replyTo: team });
   if (!copied.ok) console.error("review: copy to client not sent:", copied.error);
 
